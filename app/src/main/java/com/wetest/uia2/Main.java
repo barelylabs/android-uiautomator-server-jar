@@ -115,7 +115,7 @@ public class Main {
         server.route("/jsonrpc/0", jrs);
         server.start();
 
-        Ln.i("http server listening on *:" + port);
+        Ln.i("http server listening on " + AutomatorHttpServer.DEFAULT_HOST + ":" + port);
         while (server.isAlive()) {
             Thread.sleep(500);
         }

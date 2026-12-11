@@ -43,9 +43,19 @@ import uiautomator.InstrumentShellWrapper;
 public class AutomatorHttpServer extends NanoHTTPD {
 
     public static final int DEFAULT_PORT = 9008;
+    /**
+     * barely fork: listen on loopback only. Upstream listens on every interface
+     * with no authentication, so anything on the phone's networks could drive it;
+     * a host reaches the server through adb forward, which connects to 127.0.0.1.
+     */
+    public static final String DEFAULT_HOST = "127.0.0.1";
 
     public AutomatorHttpServer(int port) {
-        super(port);
+        this(DEFAULT_HOST, port);
+    }
+
+    public AutomatorHttpServer(String hostname, int port) {
+        super(hostname, port);
     }
 
     private Map<String, JsonRpcServer> router = new HashMap<String, JsonRpcServer>();
